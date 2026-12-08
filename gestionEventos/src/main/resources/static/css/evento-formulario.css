@@ -1,0 +1,334 @@
+
+/* =====================================================
+   CONFIGURACIÓN GENERAL
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --brand-navy: #0b3b75;
+    --brand-navy-hover: #082c59;
+    --panel-bg: #eef3f8;
+    --border-subtle: #d6dde6;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #1f2937;
+}
+
+
+/* =====================================================
+   ESTRUCTURA PRINCIPAL
+   ===================================================== */
+
+.app-shell {
+    max-width: 1040px;
+    min-height: calc(100vh - 48px);
+    margin: 24px auto;
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(11, 59, 117, 0.06);
+}
+
+
+/* =====================================================
+   CABECERA SUPERIOR
+   ===================================================== */
+
+.top-navbar {
+    height: 54px;
+    background: linear-gradient(90deg, #173d70, #24558e);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+.brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.brand-title:hover {
+    color: #ffffff;
+}
+
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 0.92rem;
+    text-decoration: none;
+}
+
+.user-menu-btn:hover,
+.user-menu-btn:focus {
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+   ===================================================== */
+
+.content-wrap {
+    padding: 18px 24px 24px;
+}
+
+
+/* =====================================================
+   CABECERA DE LA PÁGINA
+   ===================================================== */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-title h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--brand-navy);
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+.page-title h1 i {
+    font-size: 1.4rem;
+}
+
+.page-title p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   TARJETA DEL FORMULARIO
+   ===================================================== */
+
+.form-card {
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(11, 59, 117, 0.04);
+}
+
+
+/* =====================================================
+   CAMPOS DEL FORMULARIO
+   ===================================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: #26364a;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.required {
+    color: #dc3545;
+    margin-left: 3px;
+}
+
+
+/* =====================================================
+   INPUTS Y TEXTAREA
+   ===================================================== */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input {
+    height: 42px;
+}
+
+.form-group textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9aa6b5;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--brand-navy);
+    box-shadow: 0 0 0 3px rgba(11, 59, 117, 0.10);
+}
+
+
+/* =====================================================
+   FILAS DE CAMPOS
+   ===================================================== */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+
+/* =====================================================
+   BOTONES
+   ===================================================== */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.btn-cancel,
+.btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+/* Botón cancelar */
+
+.btn-cancel {
+    background-color: #ffffff;
+    color: #526174;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-cancel:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+    border-color: #94a3b8;
+}
+
+
+/* Botón guardar */
+
+.btn-save {
+    background-color: var(--brand-navy);
+    color: #ffffff;
+    border: 1px solid var(--brand-navy);
+}
+
+.btn-save:hover {
+    background-color: var(--brand-navy-hover);
+    border-color: var(--brand-navy-hover);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    .app-shell {
+        min-height: 100vh;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+
+    .top-navbar {
+        padding: 0 16px;
+    }
+
+    .content-wrap {
+        padding: 18px 16px 24px;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .brand-title {
+        font-size: 0.95rem;
+    }
+
+    .user-menu-btn {
+        font-size: 0.8rem;
+    }
+
+    .page-title h1 {
+        font-size: 1.3rem;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancel,
+    .btn-save {
+        width: 100%;
+    }
+}

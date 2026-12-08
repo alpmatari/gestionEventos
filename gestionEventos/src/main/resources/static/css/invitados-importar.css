@@ -1,0 +1,447 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --brand-navy: #0b3b75;
+    --brand-navy-hover: #082c59;
+    --panel-bg: #eef3f8;
+    --border-subtle: #d6dde6;
+    --text-color: #263445;
+    --text-secondary: #68778a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    color: var(--text-color);
+}
+
+/* =========================================
+   ESTRUCTURA PRINCIPAL
+========================================= */
+
+.app-shell {
+    max-width: 1040px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #f4f6f9;
+}
+
+.content-wrap {
+    padding: 18px 24px 24px;
+}
+
+/* =========================================
+   CABECERA
+========================================= */
+
+.top-navbar {
+    height: 54px;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(
+            100deg,
+            #173d70,
+            #24558e
+    );
+
+    color: white;
+}
+
+.brand-title {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 0.2px;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header-link {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background 0.2s;
+}
+
+.header-link:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* =========================================
+   TÍTULO DE PÁGINA
+========================================= */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 23px;
+    color: #174477;
+}
+
+.page-subtitle {
+    margin: 7px 0 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* =========================================
+   INFORMACIÓN DEL EVENTO
+========================================= */
+
+.event-info {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 13px 17px;
+    margin-bottom: 18px;
+}
+
+.event-info-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.event-info-title {
+    color: #174477;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
+
+.content-card {
+    background: white;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    box-shadow: 0 2px 7px rgba(23, 61, 112, 0.07);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e2e7ed;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 17px;
+    color: #174477;
+}
+
+.card-header p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.card-body {
+    padding: 22px 20px;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #34465b;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: #d9534f;
+}
+
+.file-upload-container {
+    border: 1px dashed #aebdd0;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 18px;
+}
+
+.file-upload-container input[type="file"] {
+    display: block;
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #43536a;
+    cursor: pointer;
+}
+
+.file-upload-container input[type="file"]::file-selector-button {
+    background: var(--brand-navy);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 14px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.file-upload-container input[type="file"]::file-selector-button:hover {
+    background: var(--brand-navy-hover);
+}
+
+.file-upload-help {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.file-name {
+    margin-top: 9px;
+    font-size: 13px;
+    color: #174477;
+    font-weight: bold;
+}
+
+/* =========================================
+   INFORMACIÓN DEL FORMATO CSV
+========================================= */
+
+.format-info {
+    background: #f3f7fb;
+    border: 1px solid #d6e2ef;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.format-info-title {
+    color: #174477;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.info-icon {
+    display: inline-flex;
+    width: 17px;
+    height: 17px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #24558e;
+    color: white;
+    font-size: 11px;
+    margin-right: 5px;
+}
+
+.format-info p {
+    font-size: 13px;
+    color: #536477;
+    line-height: 1.5;
+}
+
+.csv-header {
+    background: white;
+    border: 1px solid #d6dde6;
+    border-radius: 4px;
+    padding: 11px 13px;
+    color: #174477;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    overflow-x: auto;
+}
+
+.format-example-title {
+    margin-top: 16px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.csv-example {
+    background: white;
+    border: 1px solid #d6dde6;
+    border-radius: 4px;
+    padding: 12px;
+    margin: 0;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #40536a;
+    overflow-x: auto;
+}
+
+/* =========================================
+   AVISO DE IMPORTACIÓN
+========================================= */
+
+.import-notice {
+    background: #fffaf0;
+    border-left: 3px solid #e5a83b;
+    padding: 13px 16px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: #66542f;
+}
+
+.import-notice strong {
+    color: #76551c;
+}
+
+.import-notice ul {
+    padding-left: 20px;
+    margin: 9px 0 0;
+}
+
+.import-notice li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e7ed;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+    background: var(--brand-navy);
+    border-color: var(--brand-navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--brand-navy-hover);
+    border-color: var(--brand-navy-hover);
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: white;
+    border-color: #cbd4df;
+    color: #43536a;
+}
+
+.btn-secondary:hover {
+    background: #eef3f8;
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 17px;
+    font-size: 13px;
+}
+
+.alert-success {
+    background: #e8f5ec;
+    border: 1px solid #b8dfc3;
+    color: #24683a;
+}
+
+.alert-error {
+    background: #fbeaea;
+    border: 1px solid #e9bcbc;
+    color: #a52e2e;
+}
+
+.alert-icon {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .top-navbar {
+        padding: 0 14px;
+    }
+
+    .brand-title {
+        font-size: 16px;
+    }
+
+    .content-wrap {
+        padding: 16px 12px;
+    }
+
+    .page-heading h1 {
+        font-size: 20px;
+    }
+
+    .card-body {
+        padding: 16px 13px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .file-upload-container {
+        padding: 13px;
+    }
+
+}

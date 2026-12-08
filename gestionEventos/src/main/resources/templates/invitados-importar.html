@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Importar invitados - Gestor de Eventos</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/invitados-importar.css}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- Cabecera -->
+    <header class="top-navbar">
+
+        <div class="brand-title">
+            Gestor de Eventos
+        </div>
+
+        <div class="navbar-actions">
+
+            <a th:href="@{/eventos/{id}/invitados(id=${evento.id})}"
+               class="header-link">
+                Volver a invitados
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+
+        <!-- Título de página -->
+        <div class="page-heading">
+
+            <div>
+                <h1>Importar lista de invitados</h1>
+
+                <p class="page-subtitle">
+                    Añade invitados al evento mediante un fichero CSV.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Información del evento -->
+        <section class="event-info">
+
+            <div class="event-info-label">
+                Evento
+            </div>
+
+            <div class="event-info-title"
+                 th:text="${evento.titulo}">
+                Nombre del evento
+            </div>
+
+        </section>
+
+        <!-- Mensajes de resultado -->
+        <div th:if="${mensajeExito}"
+             class="alert alert-success"
+             role="alert">
+
+            <span class="alert-icon">✓</span>
+
+            <span th:text="${mensajeExito}">
+                Importación realizada correctamente.
+            </span>
+
+        </div>
+
+        <div th:if="${mensajeError}"
+             class="alert alert-error"
+             role="alert">
+
+            <span class="alert-icon">!</span>
+
+            <span th:text="${mensajeError}">
+                Se ha producido un error durante la importación.
+            </span>
+
+        </div>
+
+        <!-- Tarjeta de importación -->
+        <section class="content-card">
+
+            <div class="card-header">
+
+                <h2>Seleccionar fichero CSV</h2>
+
+                <p>
+                    Selecciona el fichero que contiene los datos
+                    de los invitados que deseas incorporar al evento.
+                </p>
+
+            </div>
+
+            <div class="card-body">
+
+                <!-- Formulario -->
+                <form th:action="@{/eventos/{id}/importar-invitados(id=${evento.id})}"
+                      method="post"
+                      enctype="multipart/form-data"
+                      id="formImportar">
+
+                    <!-- Selector de fichero -->
+                    <div class="form-group">
+
+                        <label for="archivo">
+                            Fichero CSV
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="file-upload-container">
+
+                            <input type="file"
+                                   id="archivo"
+                                   name="archivo"
+                                   accept=".csv,text/csv"
+                                   required>
+
+                            <div class="file-upload-help">
+                                Formatos permitidos: CSV.
+                                Tamaño máximo: 5 MB.
+                            </div>
+
+                            <div id="nombreArchivo"
+                                 class="file-name">
+                                Ningún fichero seleccionado
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Formato esperado -->
+                    <div class="format-info">
+
+                        <div class="format-info-title">
+                            <span class="info-icon">i</span>
+                            Formato del fichero
+                        </div>
+
+                        <p>
+                            El fichero CSV debe contener las siguientes
+                            columnas, respetando los nombres de cabecera:
+                        </p>
+
+                        <div class="csv-header">
+                            nombre, apellidos, email, telefono
+                        </div>
+
+                        <p class="format-example-title">
+                            Ejemplo de contenido:
+                        </p>
+
+                        <pre class="csv-example">nombre,apellidos,email,telefono
+Juan,Pérez,juan@gmail.com,600123456
+María,García,maria@gmail.com,611223344
+Pedro,López,pedro@gmail.com,622334455</pre>
+
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="import-notice">
+
+                        <strong>Información importante</strong>
+
+                        <ul>
+                            <li>
+                                Los invitados se asociarán automáticamente
+                                al evento seleccionado.
+                            </li>
+
+                            <li>
+                                La asistencia inicial será
+                                <strong>PENDIENTE</strong>.
+                            </li>
+
+                            <li>
+                                Cada invitado tendrá asignado un token
+                                único para responder a la invitación.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="form-actions">
+
+                        <a th:href="@{/eventos/{id}/invitados(id=${evento.id})}"
+                           class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="btnImportar">
+                            Importar invitados
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const archivo = document.getElementById('archivo');
+    const nombreArchivo = document.getElementById('nombreArchivo');
+    const formImportar = document.getElementById('formImportar');
+
+    archivo.addEventListener('change', function () {
+
+        if (this.files.length > 0) {
+
+            const fichero = this.files[0];
+
+            nombreArchivo.textContent = fichero.name;
+
+            if (!fichero.name.toLowerCase().endsWith('.csv')) {
+
+                nombreArchivo.textContent =
+                    'El fichero seleccionado no es CSV';
+
+                this.value = '';
+            }
+        } else {
+
+            nombreArchivo.textContent =
+                'Ningún fichero seleccionado';
+        }
+    });
+
+    formImportar.addEventListener('submit', function () {
+
+        const boton = document.getElementById('btnImportar');
+
+        boton.disabled = true;
+        boton.textContent = 'Importando...';
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+package com.unir.tfg.gestioneventos.repository;
+
+import com.unir.tfg.gestioneventos.model.Invitado;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface InvitadoRepository extends JpaRepository<Invitado, Long> {
+
+    List<Invitado> findByEventoIdOrderByNombreAsc(Long eventoId);
+
+    Optional<Invitado> findByTokenRespuesta(String token);
+}

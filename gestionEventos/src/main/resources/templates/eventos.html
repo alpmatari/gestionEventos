@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mis Eventos - Gestor de Eventos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" th:href="@{/css/eventos.css}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- Cabecera superior -->
+    <header class="top-navbar">
+
+        <a th:href="@{/eventos}" class="brand-title">
+            <i class="bi bi-calendar3"></i>
+            <span>Gestor de Eventos</span>
+        </a>
+
+        <div class="dropdown">
+            <a href="#"
+               class="user-menu-btn dropdown-toggle"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+
+                <i class="bi bi-person-circle"></i>
+
+                <span th:text="${session.email != null} ? ${session.email} : ''">
+                </span>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item" th:href="@{/eventos}">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        Mis eventos
+                    </a>
+                </li>
+
+                <li><hr class="dropdown-divider"></li>
+
+                <li>
+                    <a class="dropdown-item" th:href="@{/logout}">
+                        <i class="bi bi-box-arrow-right me-2"></i>
+                        Cerrar sesión
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </header>
+
+
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+
+        <div class="page-header">
+
+            <div class="page-title">
+                <h1>
+                    <i class="bi bi-calendar-event"></i>
+                    Mis Eventos
+                </h1>
+
+                <p>Consulta y administra tus eventos registrados.</p>
+            </div>
+
+            <a th:href="@{/eventos/nuevo}"
+               class="btn-create">
+
+                <i class="bi bi-plus-lg"></i>
+                Crear nuevo evento
+
+            </a>
+
+        </div>
+
+
+        <!-- Listado de eventos -->
+        <section class="event-list">
+
+            <!-- Mensaje cuando no hay eventos -->
+            <div class="empty-message"
+                 th:if="${#lists.isEmpty(eventos)}">
+
+                <i class="bi bi-calendar-x empty-icon"></i>
+
+                <h2>No tienes ningún evento registrado</h2>
+
+                <p>
+                    Cuando crees un evento, aparecerá en este apartado.
+                </p>
+
+                <a th:href="@{/eventos/nuevo}"
+                   class="btn-create">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Crear mi primer evento
+
+                </a>
+
+            </div>
+
+
+            <!-- Tarjeta de cada evento -->
+            <article class="event-card"
+                     th:each="evento : ${eventos}">
+
+                <!-- Fecha -->
+                <div class="event-date">
+
+                    <span class="day"
+                          th:text="${#temporals.format(evento.fecha, 'dd')}">
+                        15
+                    </span>
+
+                    <span class="month"
+                          th:text="${#strings.toUpperCase(
+                              #temporals.format(evento.fecha, 'MMM', #locale)
+                          )}">
+                        NOV
+                    </span>
+
+                </div>
+
+
+                <!-- Información del evento -->
+                <div class="event-info">
+
+                    <h2 th:text="${evento.titulo}">
+                    </h2>
+
+                    <div class="event-details">
+
+                        <span>
+                            <i class="bi bi-clock detail-icon"></i>
+
+                            <span th:text="${#temporals.format(
+                                evento.hora, 'HH:mm')}">
+                            </span>
+                        </span>
+
+                        <span>
+                            <i class="bi bi-geo-alt detail-icon"></i>
+
+                            <span th:text="${evento.ubicacion}">
+                            </span>
+                        </span>
+
+                    </div>
+
+                    <p class="observations"
+                       th:if="${evento.observaciones != null
+                               and !#strings.isEmpty(evento.observaciones)}"
+                       th:text="${evento.observaciones}">
+                    </p>
+
+                </div>
+
+
+                <!-- Botón de detalles -->
+                <div class="event-actions">
+
+                    <a th:href="@{/eventos/{id}(id=${evento.id})}"
+                       class="btn-details">
+
+                        <i class="bi bi-eye"></i>
+                        Ver detalles
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Bootstrap JS (necesario para el menú desplegable) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

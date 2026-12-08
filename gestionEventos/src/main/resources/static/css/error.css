@@ -1,0 +1,261 @@
+
+:root {
+    --brand-navy: #0b3b75;
+    --brand-navy-hover: #082c59;
+    --panel-bg: #eef3f8;
+    --border-subtle: #d6dde6;
+}
+
+/* Configuración general */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #1f2937;
+}
+
+/* Contenedor principal: igual que detalle-evento.css */
+
+.app-shell {
+    max-width: 1040px;
+    min-height: calc(100vh - 48px);
+    margin: 24px auto;
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(11, 59, 117, 0.06);
+}
+
+/* Cabecera superior: igual que detalle-evento.css */
+
+.top-navbar {
+    height: 54px;
+    background: linear-gradient(90deg, #173d70, #24558e);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 25px;
+}
+
+.brand-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.brand-title:hover {
+    color: #ffffff;
+}
+
+.user-menu-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+.user-menu-btn:hover {
+    color: #ffffff;
+}
+
+.dropdown {
+    font-size: 18px;
+}
+
+/* Contenido principal: igual que detalle-evento.css */
+
+.content-wrap {
+    padding: 18px 24px 24px;
+}
+
+/* Tarjeta de error */
+
+.error-card {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 24px auto;
+    padding: 40px 35px;
+
+    text-align: center;
+
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+
+    box-shadow: 0 2px 8px rgba(11, 59, 117, 0.06);
+}
+
+/* Icono */
+
+.error-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background-color: #fee2e2;
+    color: #b91c1c;
+
+    font-size: 45px;
+}
+
+/* Código de error */
+
+.error-code {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--brand-navy);
+
+    margin-bottom: 10px;
+}
+
+/* Mensajes */
+
+.error-card h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+
+    margin-bottom: 12px;
+}
+
+.error-message {
+    font-size: 15px;
+    color: #667085;
+    line-height: 1.6;
+}
+
+/* Detalles técnicos */
+
+.error-details {
+    margin-top: 20px;
+    padding: 15px;
+
+    text-align: left;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+
+    font-size: 13px;
+    color: #475467;
+
+    overflow-wrap: anywhere;
+}
+
+.error-details p {
+    margin-bottom: 0;
+}
+
+.error-details p + p {
+    margin-top: 8px;
+}
+
+/* Botones */
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 18px;
+
+    border: 1.5px solid var(--brand-navy);
+    border-radius: 6px;
+
+    background-color: var(--brand-navy);
+    color: white;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-navy-hover);
+    border-color: var(--brand-navy-hover);
+    color: white;
+}
+
+/* Mensaje de ayuda */
+
+.help-text {
+    margin-top: 25px;
+    margin-bottom: 0;
+
+    font-size: 12px;
+    color: #98a2b3;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .app-shell {
+        margin: 0;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+
+    .content-wrap {
+        padding: 18px 15px 24px;
+    }
+
+    .error-card {
+        padding: 30px 18px;
+    }
+
+    .error-card h1 {
+        font-size: 19px;
+    }
+
+    .top-navbar {
+        padding: 0 15px;
+    }
+
+    .brand-title {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .user-menu-btn {
+        font-size: 0.75rem;
+    }
+
+    .error-code {
+        font-size: 40px;
+    }
+}

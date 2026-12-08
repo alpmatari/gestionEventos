@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${evento.titulo} + ' - Gestor de Eventos'">Detalle del Evento</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+          th:href="@{/css/detalle-evento.css}">
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Cabecera superior -->
+    <header class="top-navbar">
+        <a th:href="@{/eventos}" class="brand-title">
+            <i class="bi bi-calendar3 fs-5"></i>
+            <span>Gestor de Eventos</span>
+        </a>
+
+        <div class="dropdown">
+            <a href="#" class="user-menu-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                <span th:text="${session.email != null} ? ${session.email} : ''">
+                </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" th:href="@{/eventos}">Mis eventos</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" th:href="@{/logout}">Cerrar sesión</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="content-wrap">
+        <!-- Miga de pan -->
+        <nav class="breadcrumb-bar" aria-label="breadcrumb">
+            <a th:href="@{/eventos}"><i class="bi bi-house-door-fill"></i> Mis Eventos</a>
+            <span class="text-muted">></span>
+            <span class="fw-semibold text-dark" th:text="${evento.titulo}">Fiesta de Navidad</span>
+        </nav>
+
+        <!-- Panel superior con datos del evento y acciones -->
+        <section class="guests-panel">
+            <div class="guests-panel-title">
+                <i class="bi bi-calendar-check fs-4"></i>
+                <span>Invitados del Evento</span>
+            </div>
+
+            <div class="event-summary-card">
+                <div class="event-left">
+                    <div class="date-box">
+                        <div class="date-day"
+                             th:text="${evento.fecha != null} ? ${#temporals.format(evento.fecha, 'dd')} : '--'">15</div>
+                        <div class="date-month"
+                             th:text="${evento.fecha != null} ? ${#temporals.format(evento.fecha, 'MMM', new java.util.Locale('es', 'ES'))} : '---'">NOV</div>
+                    </div>
+
+                    <div>
+                        <h1 class="event-title" th:text="${evento.titulo}">Fiesta de Navidad</h1>
+                        <div class="event-meta">
+                            <span th:if="${evento.hora != null}">
+                                <i class="bi bi-clock"></i>
+                                <span th:text="${#temporals.format(evento.hora, 'HH:mm')}">20:00</span>
+                            </span>
+                            <span th:if="${evento.ubicacion != null and !#strings.isEmpty(evento.ubicacion)}">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span th:text="${evento.ubicacion}">Salón Principal</span>
+                            </span>
+                        </div>
+                        <p class="event-notes"
+                           th:if="${evento.observaciones != null and !#strings.isEmpty(evento.observaciones)}"
+                           th:text="${evento.observaciones}">¡No faltes a nuestra fiesta!</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <a th:href="@{/eventos/{id}/editar(id=${evento.id})}" class="btn btn-navy">
+                        <i class="bi bi-pencil-square"></i>
+                        <span>Editar evento</span>
+                    </a>
+
+                    <a th:href="@{/eventos/{id}/importar-invitados(id=${evento.id})}" class="btn btn-navy">
+                        <i class="bi bi-download"></i>
+                        <span>Importar listado de invitados</span>
+                    </a>
+
+                    <form th:action="@{/eventos/{id}/invitados/enviar(id=${evento.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-navy">
+                            <i class="bi bi-send-fill"></i>
+                            <span>Enviar invitaciones</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de invitados -->
+        <div class="table-wrap">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Estado</th>
+                        <th>Fecha de respuesta</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="invitado : ${invitados}">
+                        <td th:text="${invitado.nombre + ' ' + invitado.apellidos}"></td>
+                        <td th:text="${invitado.email}"></td>
+                        <td>
+                            <span th:if="${invitado.asistencia == 'ACEPTADA'}">
+                                Aceptada
+                            </span>
+                            <span th:if="${invitado.asistencia == 'RECHAZADA'}">
+                                Rechazada
+                            </span>
+                            <span th:if="${invitado.asistencia == 'PENDIENTE' or invitado.asistencia == null}">
+                                Pendiente
+                            </span>
+                        </td>
+                        <td th:text="${invitado.fechaRespuesta != null} ? ${#temporals.format(invitado.fechaRespuesta, 'dd/MM/yyyy HH:mm')} : '-'">
+                            14/11/2025 18:32
+                        </td>
+                        <td>
+                            <a th:href="@{/eventos/{eventoId}/invitados/{invitadoId}(eventoId=${evento.id}, invitadoId=${invitado.id})}"
+                               class="btn-ver-detalles">
+                                <i class="bi bi-eye-fill"></i> Ver detalles
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(invitados)}">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No hay invitados registrados para este evento todavía.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Resumen inferior y botón volver -->
+        <div class="bottom-bar">
+            <div class="summary-pill">
+                <i class="bi bi-info-circle-fill text-primary"></i>
+                <span>
+                    Total de invitados: <strong th:text="${resumen.total}">0</strong> ·
+                    Aceptados: <strong th:text="${resumen.aceptados}">0</strong> ·
+                    Rechazados: <strong th:text="${resumen.rechazados}">0</strong> ·
+                    Pendientes: <strong th:text="${resumen.pendientes}">0</strong>
+                </span>
+            </div>
+
+            <a th:href="@{/eventos}" class="btn-outline-navy">
+                <i class="bi bi-arrow-left"></i>
+                <span>Volver</span>
+            </a>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
