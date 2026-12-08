@@ -32,6 +32,11 @@ public class LoginController {
         this.organizadorService = organizadorService;
     }
 
+    @GetMapping("/")
+    public String inicio() {
+        return "login";
+    }
+
     @GetMapping("/login")
     public String mostrarLogin() {
         return "login";

@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+.contenedor {
+    max-width: 650px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.cabecera {
+    background: #34495e;
+    color: white;
+    padding: 25px 35px;
+}
+
+.cabecera h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+.cabecera p {
+    margin: 0;
+    color: #dce3e9;
+}
+
+.formulario {
+    padding: 35px;
+}
+
+.campo {
+    margin-bottom: 22px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dce3;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.boton {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cancelar {
+    background: #e5e9ed;
+    color: #34495e;
+}
+
+.guardar {
+    background: #3498db;
+    color: white;
+}
+
+.guardar:hover {
+    background: #2980b9;
+}
+
+.mensaje-error {
+    background: #fdecea;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.eliminar {
+    background: #e74c3c;
+    color: white;
+}
+
+.eliminar:hover {
+    background: #c0392b;
+}

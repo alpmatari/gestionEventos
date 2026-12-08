@@ -317,3 +317,47 @@ body {
     background-color: #eef3f8;
     color: var(--brand-navy);
 }
+
+.anadir-invitado {
+    display: inline-block;
+    background-color: #3498db;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.anadir-invitado:hover {
+    background-color: #2980b9;
+}
+
+/* Estilo común */
+.estado-asistencia {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Invitación aceptada */
+.asistencia-aceptada {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* Invitación rechazada */
+.asistencia-rechazada {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Invitación pendiente */
+.asistencia-pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}

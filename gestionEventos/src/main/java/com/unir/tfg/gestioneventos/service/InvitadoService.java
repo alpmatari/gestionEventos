@@ -19,6 +19,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -169,7 +170,74 @@ public class InvitadoService {
                                 "Invitación no encontrada"));
 
         invitado.setAsistencia(String.valueOf(respuesta));
+        invitado.setFechaRespuesta(LocalDateTime.now());
 
         invitadoRepository.save(invitado);
     }
+
+    public Invitado crearInvitado(Long idEvento, Invitado invitado) {
+
+        Evento evento = eventoRepository.findById(idEvento)
+                .orElseThrow(() ->
+                        new EntityNotFoundException(
+                                "No se ha encontrado el evento"));
+
+        invitado.setEvento(evento);
+
+        // Estado inicial de la invitación
+        invitado.setAsistencia(String.valueOf(EstadoInvitacion.PENDIENTE));
+
+        return invitadoRepository.save(invitado);
+    }
+
+    public void eliminarInvitado(Long idEvento, Long idInvitado) {
+
+        Invitado invitado = invitadoRepository.findById(idInvitado)
+                .orElseThrow(() ->
+                        new EntityNotFoundException(
+                                "No se ha encontrado el invitado"));
+
+        if (invitado.getEvento() == null ||
+                !invitado.getEvento().getId().equals(idEvento)) {
+
+            throw new EntityNotFoundException(
+                    "El invitado no pertenece a este evento");
+        }
+
+        invitadoRepository.delete(invitado);
+    }
+
+    public Invitado obtenerInvitado(Long idEvento, Long idInvitado) {
+
+        Invitado invitado = invitadoRepository.findById(idInvitado)
+                .orElseThrow(() ->
+                        new EntityNotFoundException(
+                                "No se ha encontrado el invitado"));
+
+        if (invitado.getEvento() == null ||
+                !invitado.getEvento().getId().equals(idEvento)) {
+
+            throw new EntityNotFoundException(
+                    "El invitado no pertenece a este evento");
+        }
+
+        return invitado;
+    }
+
+    public Invitado actualizarInvitado(
+            Long idEvento,
+            Long idInvitado,
+            Invitado datosInvitado) {
+
+        Invitado invitado = obtenerInvitado(idEvento, idInvitado);
+
+        // Actualizar únicamente los datos editables
+        invitado.setNombre(datosInvitado.getNombre());
+        invitado.setApellidos(datosInvitado.getApellidos());
+        invitado.setEmail(datosInvitado.getEmail());
+        invitado.setTelefono(datosInvitado.getTelefono());
+
+        return invitadoRepository.save(invitado);
+    }
+
 }

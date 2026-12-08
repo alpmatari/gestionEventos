@@ -2,6 +2,7 @@ package com.unir.tfg.gestioneventos.controller;
 
 import com.unir.tfg.gestioneventos.model.EstadoInvitacion;
 import com.unir.tfg.gestioneventos.model.Evento;
+import com.unir.tfg.gestioneventos.model.Invitado;
 import com.unir.tfg.gestioneventos.repository.EventoRepository;
 import com.unir.tfg.gestioneventos.service.EventoService;
 import com.unir.tfg.gestioneventos.service.InvitadoService;
@@ -126,5 +127,75 @@ public class InvitadoController {
 
             return "respuesta";
         }
+    }
+
+    @GetMapping("/{id}/invitados/nuevo")
+    public String nuevoInvitado(@PathVariable Long id,
+                                Model model) {
+
+        Evento evento = eventoService.obtenerEvento(id);
+
+        model.addAttribute("evento", evento);
+        model.addAttribute("invitado", new Invitado());
+
+        return "formulario-invitado";
+    }
+
+    @PostMapping("/{id}/invitados/guardar")
+    public String guardarInvitado(
+            @PathVariable Long id,
+            @ModelAttribute("invitado") Invitado invitado,
+            Model model) {
+
+        try {
+
+            if (invitado.getId() == null) {
+
+                // Crear nuevo invitado
+                invitadoService.crearInvitado(id, invitado);
+
+            } else {
+
+                // Actualizar invitado existente
+                invitadoService.actualizarInvitado(id, invitado.getId(), invitado);
+            }
+
+            return "redirect:/eventos/" + id;
+
+        } catch (IllegalArgumentException e) {
+
+            model.addAttribute("evento",
+                    eventoService.obtenerEvento(id));
+
+            model.addAttribute("error", e.getMessage());
+
+            return "formulario-invitado";
+        }
+    }
+
+    @PostMapping("/{id}/invitados/{idInvitado}/eliminar")
+    public String eliminarInvitado(
+            @PathVariable Long id,
+            @PathVariable Long idInvitado) {
+
+        invitadoService.eliminarInvitado(id, idInvitado);
+
+        return "redirect:/eventos/" + id;
+    }
+
+    @GetMapping("/{id}/invitados/{idInvitado}")
+    public String editarInvitado(
+            @PathVariable Long id,
+            @PathVariable Long idInvitado,
+            Model model) {
+
+        Evento evento = eventoService.obtenerEvento(id);
+
+        Invitado invitado = invitadoService.obtenerInvitado(id, idInvitado);
+
+        model.addAttribute("evento", evento);
+        model.addAttribute("invitado", invitado);
+
+        return "formulario-invitado";
     }
 }

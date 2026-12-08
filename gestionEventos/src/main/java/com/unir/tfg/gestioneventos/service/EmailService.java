@@ -2,6 +2,7 @@ package com.unir.tfg.gestioneventos.service;
 
 import com.unir.tfg.gestioneventos.model.Evento;
 import com.unir.tfg.gestioneventos.model.Invitado;
+import com.unir.tfg.gestioneventos.repository.InvitadoRepository;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Value;
@@ -12,12 +13,14 @@ import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.web.util.HtmlUtils;
 
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 @Service
 public class EmailService {
 
     private final JavaMailSender mailSender;
+    private final InvitadoRepository invitadoRepository;
 
     @Value("${spring.mail.username}")
     private String remitente;
@@ -25,8 +28,9 @@ public class EmailService {
     @Value("${app.url}")
     private String urlAplicacion;
 
-    public EmailService(JavaMailSender mailSender) {
+    public EmailService(JavaMailSender mailSender, InvitadoRepository invitadoRepository) {
         this.mailSender = mailSender;
+        this.invitadoRepository = invitadoRepository;
     }
 
     public void enviarCodigoVerificacion(String email, String codigo)
@@ -66,6 +70,9 @@ public class EmailService {
         helper.setText(html, true);
 
         mailSender.send(mensaje);
+
+        invitado.setFechaEnvio(LocalDateTime.now());
+        invitadoRepository.save(invitado);
     }
 
     private String construirUrlRespuesta(String token, String respuesta) {

@@ -81,6 +81,12 @@
                         <span>Editar evento</span>
                     </a>
 
+                    <a th:href="@{/eventos/{id}/invitados/nuevo(id=${evento.id})}"
+                       class="btn btn-navy">
+                        <i class="bi bi-person-plus"></i>
+                        <span>Añadir invitado</span>
+                    </a>
+
                     <a th:href="@{/eventos/{id}/importar-invitados(id=${evento.id})}" class="btn btn-navy">
                         <i class="bi bi-download"></i>
                         <span>Importar listado de invitados</span>
@@ -89,7 +95,7 @@
                     <form th:action="@{/eventos/{id}/invitados/enviar(id=${evento.id})}" method="post" class="d-inline">
                         <button type="submit" class="btn btn-navy">
                             <i class="bi bi-send-fill"></i>
-                            <span>Enviar invitaciones</span>
+                            <span>Enviar invitaciones pendientes</span>
                         </button>
                     </form>
                 </div>
@@ -105,7 +111,8 @@
                         <th>Nombre</th>
                         <th>Email</th>
                         <th>Estado</th>
-                        <th>Fecha de respuesta</th>
+                        <th>Fecha env&iacute;o</th>
+                        <th>Fecha respuesta</th>
                         <th>Acciones</th>
                     </tr>
                     </thead>
@@ -114,15 +121,19 @@
                         <td th:text="${invitado.nombre + ' ' + invitado.apellidos}"></td>
                         <td th:text="${invitado.email}"></td>
                         <td>
-                            <span th:if="${invitado.asistencia == 'ACEPTADA'}">
-                                Aceptada
+                            <span class="estado-asistencia"
+                                  th:classappend="${invitado.asistencia != null
+                                      and invitado.asistencia == 'ACEPTADA'}
+                                      ? ' asistencia-aceptada'
+                                      : (${invitado.asistencia != null
+                                          and invitado.asistencia == 'RECHAZADA'}
+                                          ? ' asistencia-rechazada'
+                                          : ' asistencia-pendiente')"
+                                  th:text="${invitado.asistencia}">
                             </span>
-                            <span th:if="${invitado.asistencia == 'RECHAZADA'}">
-                                Rechazada
-                            </span>
-                            <span th:if="${invitado.asistencia == 'PENDIENTE' or invitado.asistencia == null}">
-                                Pendiente
-                            </span>
+                        </td>
+                        <td th:text="${invitado.fechaEnvio != null} ? ${#temporals.format(invitado.fechaEnvio, 'dd/MM/yyyy HH:mm')} : '-'">
+                            14/11/2025 18:32
                         </td>
                         <td th:text="${invitado.fechaRespuesta != null} ? ${#temporals.format(invitado.fechaRespuesta, 'dd/MM/yyyy HH:mm')} : '-'">
                             14/11/2025 18:32

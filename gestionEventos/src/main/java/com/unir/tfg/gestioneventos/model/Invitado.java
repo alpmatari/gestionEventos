@@ -48,6 +48,9 @@ public class Invitado {
     @Column(name = "token_respuesta", length = 255)
     private String tokenRespuesta;
 
+    @Column(name = "fecha_envio")
+    private LocalDateTime fechaEnvio;
+
     @Column(name = "fecha_respuesta")
     private LocalDateTime fechaRespuesta;
 

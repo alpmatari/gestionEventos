@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Añadir invitado</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/formulario-invitado.css}">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="cabecera">
+        <h1>Añadir invitado</h1>
+        <p th:text="${evento.titulo}">Nombre del evento</p>
+    </div>
+
+    <div class="formulario">
+
+        <div class="mensaje-error"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <form th:action="@{/eventos/{id}/invitados/guardar(id=${evento.id})}"
+              th:object="${invitado}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text"
+                       id="nombre"
+                       th:field="*{nombre}"
+                       maxlength="100"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="apellidos">Apellidos</label>
+                <input type="text"
+                       id="apellidos"
+                       th:field="*{apellidos}"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="email">Correo electrónico</label>
+                <input type="email"
+                       id="email"
+                       th:field="*{email}"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="telefono">Teléfono</label>
+                <input type="tel"
+                       id="telefono"
+                       th:field="*{telefono}"
+                       maxlength="20">
+            </div>
+
+            <div class="acciones">
+
+                <a th:href="@{/eventos/{id}(id=${evento.id})}"
+                   class="boton cancelar">
+                    Cancelar
+                </a>
+
+                <!-- Eliminar solamente si el invitado ya existe -->
+                <button type="submit"
+                        th:if="${invitado.id != null}"
+                        class="boton eliminar"
+                        th:formaction="@{/eventos/{id}/invitados/{idInvitado}/eliminar(
+                id=${evento.id},
+                idInvitado=${invitado.id})}"
+                        formmethod="post"
+                        onclick="return confirm('¿Estás seguro de que deseas eliminar este invitado?');">
+                    Eliminar
+                </button>
+
+                <button type="submit"
+                        class="boton guardar">
+                    Guardar invitado
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

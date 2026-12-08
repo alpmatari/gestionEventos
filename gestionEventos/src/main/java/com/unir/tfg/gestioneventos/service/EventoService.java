@@ -7,6 +7,7 @@ import com.unir.tfg.gestioneventos.repository.EventoRepository;
 import com.unir.tfg.gestioneventos.repository.InvitadoRepository;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -42,6 +43,15 @@ public class EventoService {
         return eventoRepository.findById(id);
     }
 
+    public Evento obtenerEvento(Long id) {
+
+        return eventoRepository
+                .findById(id)
+                .orElseThrow(() ->
+                        new EntityNotFoundException(
+                                "No se ha encontrado el evento"));
+    }
+
     public Evento guardar(Evento evento) {
         return eventoRepository.save(evento);
     }
@@ -61,9 +71,9 @@ public class EventoService {
         int pendientes = 0;
 
         for (Invitado inv : invitados) {
-            if (inv.getAsistencia().equals(EstadoInvitacion.ACEPTADA)) {
+            if (inv.getAsistencia().equals(String.valueOf(EstadoInvitacion.ACEPTADA))) {
                 aceptados++;
-            } else if (inv.getAsistencia().equals(EstadoInvitacion.RECHAZADA)) {
+            } else if (inv.getAsistencia().equals(String.valueOf(EstadoInvitacion.RECHAZADA))) {
                 rechazados++;
             } else {
                 pendientes++;

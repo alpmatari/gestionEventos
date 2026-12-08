@@ -68,8 +68,10 @@ public class EventoController {
         }
 
         Organizador organizador = (Organizador)session.getAttribute("organizador");
+        List<Invitado> listaInvitados = eventoService.listarInvitadosDeEvento(evento.getId());
 
         evento.setOrganizador(organizador);
+        evento.setInvitados(listaInvitados);
 
         eventoService.guardar(evento);
 
