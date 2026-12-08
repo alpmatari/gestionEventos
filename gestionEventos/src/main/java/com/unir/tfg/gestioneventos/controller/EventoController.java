@@ -80,7 +80,7 @@ public class EventoController {
                 modoEdicion ? "Evento actualizado correctamente." : "Evento creado correctamente."
         );
 
-        return "redirect:/eventos";
+        return "redirect:/eventos/" + evento.getId();
     }
 
     @GetMapping("/{id}")

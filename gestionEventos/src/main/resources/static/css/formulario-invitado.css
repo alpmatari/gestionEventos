@@ -1,110 +1,356 @@
+
+/* =====================================================
+   CONFIGURACIÓN GENERAL
+   ===================================================== */
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --brand-navy: #0b3b75;
+    --brand-navy-hover: #082c59;
+    --panel-bg: #eef3f8;
+    --border-subtle: #d6dde6;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    margin: 0;
-    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #1f2937;
 }
 
-.contenedor {
-    max-width: 650px;
-    margin: 40px auto;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+/* =====================================================
+   ESTRUCTURA PRINCIPAL
+   ===================================================== */
+
+.app-shell {
+    max-width: 1040px;
+    min-height: calc(100vh - 48px);
+    margin: 24px auto;
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
     overflow: hidden;
+    box-shadow: 0 2px 8px rgba(11, 59, 117, 0.06);
 }
 
-.cabecera {
-    background: #34495e;
-    color: white;
-    padding: 25px 35px;
-}
 
-.cabecera h1 {
-    margin: 0 0 10px;
-    font-size: 24px;
-}
+/* =====================================================
+   CABECERA SUPERIOR
+   ===================================================== */
 
-.cabecera p {
-    margin: 0;
-    color: #dce3e9;
-}
-
-.formulario {
-    padding: 35px;
-}
-
-.campo {
-    margin-bottom: 22px;
-}
-
-.campo label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #34495e;
-}
-
-.campo input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #d5dce3;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-.campo input:focus {
-    outline: none;
-    border-color: #3498db;
-}
-
-.acciones {
+.top-navbar {
+    height: 54px;
+    background: linear-gradient(90deg, #173d70, #24558e);
     display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 30px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
 }
 
-.boton {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
+.brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
     text-decoration: none;
-    font-size: 14px;
-    cursor: pointer;
 }
 
-.cancelar {
-    background: #e5e9ed;
-    color: #34495e;
+.brand-title:hover {
+    color: #ffffff;
 }
 
-.guardar {
-    background: #3498db;
-    color: white;
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 0.92rem;
+    text-decoration: none;
 }
 
-.guardar:hover {
-    background: #2980b9;
+.user-menu-btn:hover,
+.user-menu-btn:focus {
+    color: #ffffff;
 }
+
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+   ===================================================== */
+
+.content-wrap {
+    padding: 18px 24px 24px;
+}
+
+
+/* =====================================================
+   CABECERA DE LA PÁGINA
+   ===================================================== */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-title h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--brand-navy);
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+.page-title h1 i {
+    font-size: 1.4rem;
+}
+
+.page-title p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   TARJETA DEL FORMULARIO
+   ===================================================== */
+
+.form-card {
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(11, 59, 117, 0.04);
+}
+
+
+/* =====================================================
+   MENSAJE DE ERROR
+   ===================================================== */
 
 .mensaje-error {
-    background: #fdecea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background-color: #fdecea;
     color: #c0392b;
-    padding: 12px;
-    border-radius: 6px;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   CAMPOS DEL FORMULARIO
+   ===================================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
     margin-bottom: 20px;
 }
 
-.eliminar {
-    background: #e74c3c;
-    color: white;
+.form-group label {
+    margin-bottom: 8px;
+    color: #26364a;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
-.eliminar:hover {
-    background: #c0392b;
+.required {
+    color: #dc3545;
+    margin-left: 3px;
+}
+
+
+/* =====================================================
+   INPUTS
+   ===================================================== */
+
+.form-group input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #9aa6b5;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--brand-navy);
+    box-shadow: 0 0 0 3px rgba(11, 59, 117, 0.10);
+}
+
+
+/* =====================================================
+   FILAS DE CAMPOS
+   ===================================================== */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+
+/* =====================================================
+   BOTONES
+   ===================================================== */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.btn-cancel,
+.btn-save,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+/* Botón cancelar */
+
+.btn-cancel {
+    background-color: #ffffff;
+    color: #526174;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-cancel:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+    border-color: #94a3b8;
+}
+
+
+/* Botón guardar */
+
+.btn-save {
+    background-color: var(--brand-navy);
+    color: #ffffff;
+    border: 1px solid var(--brand-navy);
+}
+
+.btn-save:hover {
+    background-color: var(--brand-navy-hover);
+    border-color: var(--brand-navy-hover);
+}
+
+
+/* Botón eliminar */
+
+.btn-delete {
+    background-color: #ffffff;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.btn-delete:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    .app-shell {
+        min-height: 100vh;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+
+    .top-navbar {
+        padding: 0 16px;
+    }
+
+    .content-wrap {
+        padding: 18px 16px 24px;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .brand-title {
+        font-size: 0.95rem;
+    }
+
+    .user-menu-btn {
+        font-size: 0.8rem;
+    }
+
+    .page-title h1 {
+        font-size: 1.3rem;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancel,
+    .btn-save,
+    .btn-delete {
+        width: 100%;
+    }
 }

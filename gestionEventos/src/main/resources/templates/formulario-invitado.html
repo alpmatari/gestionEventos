@@ -9,100 +9,253 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Añadir invitado</title>
+    <title>Gestor de Eventos</title>
 
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Estilos -->
     <link rel="stylesheet"
           th:href="@{/css/formulario-invitado.css}">
 </head>
 
 <body>
 
-<div class="contenedor">
+<div class="app-shell">
 
-    <div class="cabecera">
-        <h1>Añadir invitado</h1>
-        <p th:text="${evento.titulo}">Nombre del evento</p>
+    <!-- Cabecera superior -->
+    <header class="top-navbar">
+
+        <a th:href="@{/eventos}" class="brand-title">
+            <i class="bi bi-calendar3"></i>
+            <span>Gestor de Eventos</span>
+        </a>
+
+        <div class="dropdown">
+            <a href="#"
+               class="user-menu-btn dropdown-toggle"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+
+                <i class="bi bi-person-circle"></i>
+
+                <span th:text="${session.email != null} ? ${session.email} : ''">
+                </span>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item" th:href="@{/eventos}">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        Mis eventos
+                    </a>
+                </li>
+
+                <li><hr class="dropdown-divider"></li>
+
+                <li>
+                    <a class="dropdown-item" th:href="@{/logout}">
+                        <i class="bi bi-box-arrow-right me-2"></i>
+                        Cerrar sesión
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </header>
+
+
+    <!-- Contenido principal -->
+    <main class="content-wrap">
+
+        <!-- Cabecera -->
+        <div class="page-header">
+
+            <div class="page-title">
+
+                <h1>
+
+                    <i class="bi bi-person-plus"
+                       th:if="${invitado.id == null}"></i>
+
+                    <i class="bi bi-pencil-square"
+                       th:if="${invitado.id != null}"></i>
+
+                    <span th:text="${invitado.id != null}
+                        ? 'Editar invitado'
+                        : 'Añadir invitado'">
+                        Añadir invitado
+                    </span>
+
+                </h1>
+
+                <p>
+                    Gestiona los datos del invitado para el evento
+                    <strong th:text="${evento.titulo}">Nombre del evento</strong>.
+                </p>
+
+            </div>
+
     </div>
 
-    <div class="formulario">
 
+        <!-- Formulario -->
+        <section class="form-card">
+
+            <!-- Mensaje de error -->
         <div class="mensaje-error"
-             th:if="${error}"
-             th:text="${error}">
+                 th:if="${error != null}">
+
+                <i class="bi bi-exclamation-circle"></i>
+
+                <span th:text="${error}"></span>
+
         </div>
+
 
         <form th:action="@{/eventos/{id}/invitados/guardar(id=${evento.id})}"
               th:object="${invitado}"
               method="post">
 
-            <input type="hidden" th:field="*{id}">
+                <!-- Identificador para edición -->
+                <input type="hidden"
+                       th:field="*{id}">
 
-            <div class="campo">
-                <label for="nombre">Nombre</label>
+
+                <!-- Nombre y apellidos -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="nombre">
+                            Nombre
+                            <span class="required">*</span>
+                        </label>
+
                 <input type="text"
                        id="nombre"
                        th:field="*{nombre}"
+                               placeholder="Ej. Juan"
                        maxlength="100"
                        required>
+
             </div>
 
-            <div class="campo">
-                <label for="apellidos">Apellidos</label>
+
+                    <div class="form-group">
+
+                        <label for="apellidos">
+                            Apellidos
+                            <span class="required">*</span>
+                        </label>
+
                 <input type="text"
                        id="apellidos"
                        th:field="*{apellidos}"
+                               placeholder="Ej. García López"
                        maxlength="150"
                        required>
+
+                    </div>
+
             </div>
 
-            <div class="campo">
-                <label for="email">Correo electrónico</label>
+
+                <!-- Correo electrónico -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Correo electrónico
+                        <span class="required">*</span>
+                    </label>
+
                 <input type="email"
                        id="email"
                        th:field="*{email}"
+                           placeholder="Ej. invitado@correo.com"
                        maxlength="150"
                        required>
+
             </div>
 
-            <div class="campo">
-                <label for="telefono">Teléfono</label>
+
+                <!-- Teléfono -->
+                <div class="form-group">
+
+                    <label for="telefono">
+                        Teléfono
+                    </label>
+
                 <input type="tel"
                        id="telefono"
                        th:field="*{telefono}"
+                           placeholder="Ej. 600123456"
                        maxlength="20">
+
             </div>
 
-            <div class="acciones">
+
+                <!-- Botones -->
+                <div class="form-actions">
 
                 <a th:href="@{/eventos/{id}(id=${evento.id})}"
-                   class="boton cancelar">
+                       class="btn-cancel">
+
+                        <i class="bi bi-x-lg"></i>
                     Cancelar
+
                 </a>
+
 
                 <!-- Eliminar solamente si el invitado ya existe -->
                 <button type="submit"
                         th:if="${invitado.id != null}"
-                        class="boton eliminar"
+                            class="btn-delete"
                         th:formaction="@{/eventos/{id}/invitados/{idInvitado}/eliminar(
                 id=${evento.id},
                 idInvitado=${invitado.id})}"
                         formmethod="post"
                         onclick="return confirm('¿Estás seguro de que deseas eliminar este invitado?');">
+
+                        <i class="bi bi-trash"></i>
                     Eliminar
+
                 </button>
 
+
+                    <!-- Guardar -->
                 <button type="submit"
-                        class="boton guardar">
-                    Guardar invitado
+                            class="btn-save">
+
+                        <i class="bi bi-check-lg"></i>
+
+                        <span th:text="${invitado.id != null}
+                            ? 'Guardar cambios'
+                            : 'Añadir invitado'">
+                            Añadir invitado
+                        </span>
+
                 </button>
 
             </div>
 
         </form>
 
-    </div>
+        </section>
+
+    </main>
 
 </div>
+
+
+<!-- Bootstrap JS (menú desplegable) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
 
 </body>
 </html>

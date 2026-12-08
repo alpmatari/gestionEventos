@@ -203,7 +203,7 @@
                 <!-- Botones -->
                 <div class="form-actions">
 
-                    <a th:href="@{/eventos}"
+                    <a th:href="@{/eventos/{eventoId}(eventoId=${evento.id})}"
                        class="btn-cancel">
 
                         <i class="bi bi-x-lg"></i>
