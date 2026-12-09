@@ -219,8 +219,20 @@
 
                     </a>
 
+                    <!-- Eliminar evento: solo en edición -->
                     <button type="submit"
-                            class="btn-save">
+                            th:if="${evento.id != null}"
+                            class="btn-delete btn-loading"
+                            th:formaction="@{/eventos/{id}/eliminar(id=${evento.id})}"
+                            formmethod="post"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este evento?');">
+
+                        <i class="bi bi-trash"></i>
+                        Eliminar evento
+
+                    </button>
+
+                    <button type="submit" class="btn-save btn-loading">
 
                         <i class="bi bi-check-lg"></i>
 
@@ -243,8 +255,8 @@
 </div>
 
 <!-- Bootstrap JS (menú desplegable) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/loading.js}"></script>
 
 </body>
 </html>

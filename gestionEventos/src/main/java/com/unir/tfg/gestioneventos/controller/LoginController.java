@@ -15,6 +15,7 @@ import com.unir.tfg.gestioneventos.service.OrganizadorService;
 import com.unir.tfg.gestioneventos.service.VerificacionEmailService;
 
 import jakarta.servlet.http.HttpSession;
+import lombok.extern.slf4j.Slf4j;
 import org.hibernate.validator.internal.constraintvalidators.bv.EmailValidator;
 
 import org.springframework.stereotype.Controller;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+@Slf4j
 @Controller
 public class LoginController {
 
@@ -43,6 +45,8 @@ public class LoginController {
 
     @GetMapping("/")
     public String inicio() {
+
+        log.info("Entrada encontrada en el gestor de eventos");
         return "login";
     }
 
@@ -78,12 +82,12 @@ public class LoginController {
         session.setAttribute("email", email);
         session.setAttribute("codigoEnviado", codigo);
 
-        System.out.println("Código ENVIADO: " + codigo);
+        log.debug("Código ENVIADO: " + codigo);
 
         try {
             emailService.enviarCodigoVerificacion(emailNormalizado, codigo);
         } catch (Exception e) {
-            System.out.println(e);
+            log.error(e.getMessage());
             return "error";
         }
 
@@ -103,7 +107,7 @@ public class LoginController {
         String codigoIngresado = codigo != null ? codigo.trim().toUpperCase() : "";
 
         if (codigoIngresado.isBlank() || !codigoEnviado.equalsIgnoreCase(codigoIngresado)) {
-            model.addAttribute("errorCodigo", "El código introducido no es válido.");
+            model.addAttribute("error", "El código introducido no es válido.");
             return "verificar-codigo";
         }
 

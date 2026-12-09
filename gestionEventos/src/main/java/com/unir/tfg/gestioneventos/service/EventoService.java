@@ -9,7 +9,7 @@
  */
 package com.unir.tfg.gestioneventos.service;
 
-import com.unir.tfg.gestioneventos.model.EstadoInvitacion;
+import com.unir.tfg.gestioneventos.enums.EstadoInvitacion;
 import com.unir.tfg.gestioneventos.model.Evento;
 import com.unir.tfg.gestioneventos.model.Invitado;
 import com.unir.tfg.gestioneventos.repository.EventoRepository;
@@ -242,5 +242,15 @@ public class EventoService {
                 .replace(">", "&gt;")
                 .replace("\"", "&quot;")
                 .replace("'", "&#39;");
+    }
+
+    public void eliminarEvento(Long id) {
+
+        Evento evento = eventoRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Evento no encontrado")
+                );
+
+        eventoRepository.delete(evento);
     }
 }

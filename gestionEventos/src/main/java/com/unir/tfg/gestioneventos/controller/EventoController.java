@@ -17,6 +17,7 @@ import com.unir.tfg.gestioneventos.service.InvitadoService;
 import jakarta.mail.MessagingException;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -25,6 +26,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
+@Slf4j
 @Controller
 @RequestMapping("/eventos")
 public class EventoController {
@@ -40,6 +42,7 @@ public class EventoController {
     // Mostrar formulario para CREAR evento
     @GetMapping("/nuevo")
     public String mostrarFormularioCrear(Model model) {
+
         model.addAttribute("evento", new Evento());
         model.addAttribute("modoEdicion", false);
         return "formulario";
@@ -55,6 +58,7 @@ public class EventoController {
                     return "formulario";
                 })
                 .orElseGet(() -> {
+                    log.error("El evento solicitado no existe: id = " + id);
                     redirectAttributes.addFlashAttribute("error", "El evento solicitado no existe.");
                     return "redirect:/eventos";
                 });
@@ -89,6 +93,8 @@ public class EventoController {
                 modoEdicion ? "Evento actualizado correctamente." : "Evento creado correctamente."
         );
 
+        log.info("Se ha actualizado en evento con id = " + evento.getId());
+
         return "redirect:/eventos/" + evento.getId();
     }
 
@@ -113,6 +119,7 @@ public class EventoController {
                     return "detalle-evento";
                 })
                 .orElseGet(() -> {
+                    log.error("El evento no existe. id = " + id);
                     redirectAttributes.addFlashAttribute("error", "El evento no existe.");
                     return "redirect:/eventos";
                 });
@@ -133,12 +140,18 @@ public class EventoController {
                             " invitaciones."
             );
 
+            log.info("Invitaciones enviadas para el evento con id = " + id);
+
         } catch (IllegalArgumentException e) {
+
+            log.error(e.getMessage());
 
             redirectAttributes.addFlashAttribute(
                     "error", e.getMessage());
 
         } catch (MessagingException e) {
+
+            log.error(e.getMessage());
 
             redirectAttributes.addFlashAttribute(
                     "error",
@@ -147,6 +160,29 @@ public class EventoController {
         }
 
         return "redirect:/eventos/" + id;
+    }
+
+    @PostMapping("/{id}/eliminar")
+    public String eliminarEvento(@PathVariable Long id,
+                                 RedirectAttributes redirectAttributes) {
+
+        try {
+            eventoService.eliminarEvento(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensaje",
+                    "El evento se ha eliminado correctamente."
+            );
+
+        } catch (Exception e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "No se ha podido eliminar el evento."
+            );
+        }
+
+        return "redirect:/eventos";
     }
 
 }

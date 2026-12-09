@@ -76,25 +76,25 @@
         </section>
 
         <!-- Mensajes de resultado -->
-        <div th:if="${mensajeExito}"
+        <div th:if="${mensaje}"
              class="alert alert-success"
              role="alert">
 
             <span class="alert-icon">✓</span>
 
-            <span th:text="${mensajeExito}">
+            <span th:text="${mensaje}">
                 Importación realizada correctamente.
             </span>
 
         </div>
 
-        <div th:if="${mensajeError}"
+        <div th:if="${error}"
              class="alert alert-error"
              role="alert">
 
             <span class="alert-icon">!</span>
 
-            <span th:text="${mensajeError}">
+            <span th:text="${error}">
                 Se ha producido un error durante la importación.
             </span>
 
@@ -214,7 +214,7 @@ Pedro,López,pedro@gmail.com,622334455</pre>
                         </a>
 
                         <button type="submit"
-                                class="btn btn-primary"
+                                class="btn btn-primary btn-loading"
                                 id="btnImportar">
                             Importar invitados
                         </button>
@@ -267,6 +267,8 @@ Pedro,López,pedro@gmail.com,622334455</pre>
 
     });
 </script>
+
+<script th:src="@{/js/loading.js}"></script>
 
 </body>
 </html>

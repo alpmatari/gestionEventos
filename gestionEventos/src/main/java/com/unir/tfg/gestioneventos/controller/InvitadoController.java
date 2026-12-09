@@ -9,13 +9,14 @@
  */
 package com.unir.tfg.gestioneventos.controller;
 
-import com.unir.tfg.gestioneventos.model.EstadoInvitacion;
+import com.unir.tfg.gestioneventos.enums.EstadoInvitacion;
 import com.unir.tfg.gestioneventos.model.Evento;
 import com.unir.tfg.gestioneventos.model.Invitado;
 import com.unir.tfg.gestioneventos.repository.EventoRepository;
 import com.unir.tfg.gestioneventos.service.EventoService;
 import com.unir.tfg.gestioneventos.service.InvitadoService;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -25,6 +26,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.io.IOException;
 import java.security.Principal;
 
+@Slf4j
 @Controller
 @RequestMapping("/eventos")
 public class InvitadoController {
@@ -32,7 +34,6 @@ public class InvitadoController {
     private final EventoService eventoService;
     private final InvitadoService invitadoService;
     private final EventoRepository eventoRepository;
-
 
     public InvitadoController(
             EventoService eventoService,
@@ -67,7 +68,10 @@ public class InvitadoController {
             @PathVariable Long id,
             @RequestParam("archivo") MultipartFile archivo,
             Principal principal,
+            Model model,
             RedirectAttributes redirectAttributes) {
+
+        boolean bError = false;
 
         try {
 
@@ -79,21 +83,29 @@ public class InvitadoController {
                             )
                     );
 
+            model.addAttribute("evento", evento);
+
             // Importar invitados
             int total = invitadoService.importarCSV(evento, archivo);
 
             redirectAttributes.addFlashAttribute(
-                    "mensajeExito",
+                    "mensaje",
                     "Se han importado correctamente "
                             + total + " invitados."
             );
 
         } catch (IOException | IllegalArgumentException e) {
 
-            redirectAttributes.addFlashAttribute(
-                    "mensajeError",
-                    e.getMessage()
-            );
+            bError = true;
+
+            log.error(e.getMessage());
+
+            model.addAttribute("error", e.getMessage());
+
+        }
+
+        if (bError) {
+            return "invitados-importar";
         }
 
         return "redirect:/eventos/" + id;

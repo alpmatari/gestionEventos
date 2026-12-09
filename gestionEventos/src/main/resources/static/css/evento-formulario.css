@@ -241,7 +241,8 @@ body {
 }
 
 .btn-cancel,
-.btn-save {
+.btn-save,
+.btn-delete{
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -337,7 +338,21 @@ body {
     }
 
     .btn-cancel,
-    .btn-save {
+    .btn-save,
+    .btn-delete{
         width: 100%;
     }
+}
+
+/* Botón eliminar */
+
+.btn-delete {
+    background-color: #ffffff;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.btn-delete:hover {
+    background-color: #dc3545;
+    color: #ffffff;
 }

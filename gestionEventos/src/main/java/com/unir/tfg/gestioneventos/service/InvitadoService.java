@@ -9,7 +9,7 @@
  */
 package com.unir.tfg.gestioneventos.service;
 
-import com.unir.tfg.gestioneventos.model.EstadoInvitacion;
+import com.unir.tfg.gestioneventos.enums.EstadoInvitacion;
 import com.unir.tfg.gestioneventos.model.Evento;
 import com.unir.tfg.gestioneventos.model.Invitado;
 import com.unir.tfg.gestioneventos.repository.EventoRepository;
@@ -155,19 +155,24 @@ public class InvitadoService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("Evento no encontrado"));
 
-        // Recuperar todos los invitados del evento
-        List<Invitado> invitados = invitadoRepository.findByEventoIdOrderByNombreAsc(eventoId);
+        // Recuperar los invitados del evento con estado PENDIENTE
+        List<Invitado> invitados = invitadoRepository.findByEventoIdAndAsistenciaOrderByNombreAsc(eventoId,EstadoInvitacion.PENDIENTE.name());
 
         if (invitados.isEmpty()) {
-            throw new IllegalArgumentException("El evento no tiene invitados registrados.");
+            throw new IllegalArgumentException("El evento no tiene invitaciones pendientes de envío.");
         }
+
+        int numEnvios = 0;
 
         // Enviar una invitación individual a cada invitado
         for (Invitado invitado : invitados) {
+            if (invitado.getAsistencia().equals(String.valueOf(EstadoInvitacion.PENDIENTE))) {
             emailService.enviarInvitacion(evento, invitado);
+                numEnvios++;
+            }
         }
 
-        return invitados.size();
+        return numEnvios;
     }
 
     public void responderInvitacion(String token, EstadoInvitacion respuesta) {
