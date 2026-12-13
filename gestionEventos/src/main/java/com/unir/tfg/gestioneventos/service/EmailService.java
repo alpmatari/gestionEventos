@@ -179,6 +179,7 @@ public class EmailService {
                             <p><strong>Fecha:</strong> %s</p>
                             <p><strong>Hora:</strong> %s</p>
                             <p><strong>Ubicación:</strong> %s</p>
+                            <p><strong>Observaciones:</strong> %s</p>
 
                             <p>
                                 Para confirmar tu asistencia, selecciona una de
@@ -226,6 +227,7 @@ public class EmailService {
                 fecha,
                 hora,
                 HtmlUtils.htmlEscape(evento.getUbicacion()),
+                HtmlUtils.htmlEscape(evento.getObservaciones()),
                 HtmlUtils.htmlEscape(urlAceptar),
                 HtmlUtils.htmlEscape(urlRechazar)
         );

@@ -454,3 +454,104 @@ body {
     }
 
 }
+
+/* Barra superior */
+.top-navbar {
+    background: linear-gradient(135deg, #173d70, #24558e);
+    height: 54px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+/* Título de la aplicación */
+.brand-title {
+    color: white;
+    font-size: 19px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Contenedor de acciones de la barra */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Botón del menú de usuario */
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+.user-menu-btn:hover,
+.user-menu-btn:focus {
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Icono de usuario */
+.user-menu-btn i {
+    font-size: 19px;
+}
+
+/* Flecha del desplegable */
+.user-menu-btn::after {
+    margin-left: 5px;
+}
+
+/* Menú desplegable */
+.dropdown-menu {
+    border: 1px solid #d6dde6;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    padding: 6px;
+    min-width: 190px;
+}
+
+/* Opciones del menú */
+.dropdown-menu .dropdown-item {
+    font-size: 14px;
+    padding: 9px 12px;
+    border-radius: 5px;
+}
+
+/* Efecto hover de las opciones */
+.dropdown-menu .dropdown-item:hover {
+    background-color: #eef3f8;
+    color: #0b3b75;
+}
+
+/* Enlace del menú de usuario */
+.user-menu-btn,
+.user-menu-btn:link,
+.user-menu-btn:visited,
+.user-menu-btn:hover,
+.user-menu-btn:active,
+.user-menu-btn:focus {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* Evitar que el texto del correo herede otros estilos */
+.user-menu-btn span {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* Ocultar el icono de usuario */
+.user-menu-btn i {
+    display: none !important;
+}
